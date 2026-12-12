@@ -6,7 +6,8 @@
 |---|---|---|---|
 | [Mem0](https://github.com/mem0ai/mem0) | 独立记忆层，提供开源实现及商业平台 | 从交互抽取和检索用户/Agent 相关记忆；快速嵌入现有应用 | 开源 SDK、自托管与托管平台不能默认等价；供应商称其托管平台基准使用专有优化。应按具体版本测试数据隔离和成本。 |
 | [Letta Code](https://github.com/letta-ai/letta-code) | 有状态 Agent harness | Agent 主动管理上下文、记忆块与跨任务经验 | 它是完整 Agent 工作方式，不只是可替换的向量库；以当前仓库与版本为准。 |
-| [Graphiti](https://github.com/getzep/graphiti) | 面向 Agent 的时序知识图谱框架 | 实体关系、事件来源、时间变化与混合检索 | 图谱抽取和图数据库带来复杂度；应用侧仍须解决认证、租户隔离和治理，示例服务不可未经加固直接公开。 |
+| [Graphiti](https://github.com/getzep/graphiti) | 面向 Agent 的时序知识图谱框架（Zep 的核心组件，见[论文](https://arxiv.org/abs/2501.13956)） | 实体关系、事件来源、时间变化与混合检索 | 图谱抽取和图数据库带来复杂度；应用侧仍须解决认证、租户隔离和治理，示例服务不可未经加固直接公开。 |
+| [HippoRAG](https://github.com/OSU-NLP-Group/HippoRAG) | 学术研究代码：图谱 + 个性化 PageRank 的多跳检索 | 作为“图结构记忆能否替代迭代检索”的对照基线 | 研究代码不等于生产服务；构图与索引成本、领域迁移需要自行测量。 |
 | [LangGraph](https://github.com/langchain-ai/langgraph) | Agent 状态编排框架 | [短期 checkpoint 与跨会话 store](https://docs.langchain.com/oss/python/langgraph/add-memory) | 不等于开箱即用的完整长期记忆产品；记忆抽取、治理和评估需要应用自行设计。 |
 
 ## 四条路线

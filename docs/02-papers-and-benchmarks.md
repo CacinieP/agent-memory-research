@@ -15,6 +15,19 @@
 
 建议阅读顺序：Generative Agents → MemGPT → LongMemEval → A-MEM / Mem0；对工具经验复用感兴趣时读 Reflexion 与 Voyager。
 
+## 另外五条主线
+
+| 论文 | 思路 | 值得借鉴 / 需要警惕 |
+|---|---|---|
+| [A Survey on the Memory Mechanism of LLM-based Agents](https://arxiv.org/abs/2404.13501)（2024） | 系统梳理“什么是记忆、为何需要、如何设计与评估”，并整理应用与开放问题 | 适合作为入门地图；[配套仓库](https://github.com/nuster1128/LLM_Agent_Memory_Survey)持续更新，但其分类不等于实现规范。 |
+| [MemoryBank](https://arxiv.org/abs/2305.10250)（2023） | 用艾宾浩斯遗忘曲线思想，按时间与重要性强化或淡化记忆 | 少见的“主动遗忘”设计；评估含模拟对话与定性分析，不能当作真实用户长期效果证据。 |
+| [Zep](https://arxiv.org/abs/2501.13956)（2025） | 以时序知识图谱（Graphiti 引擎）融合对话与业务数据，保留历史关系 | 作者报告 DMR 94.8% 对 MemGPT 93.4%，LongMemEval 最高提升 18.5%、延迟降低 90%——**由厂商作者在自有系统上测得**，需独立复现；图谱构建与运维成本另计。 |
+| [MemOS](https://arxiv.org/abs/2507.03724)（2025） | 把记忆当作系统资源，用带来源与版本的 MemCube 统一明文、激活态与参数态记忆 | 提出“记忆操作系统”分层与调度视角；属系统级提案，落地成熟度与跨模型可迁移性仍需验证。 |
+| [HippoRAG](https://arxiv.org/abs/2405.14831)（2024, NeurIPS） | 借鉴海马索引理论，用知识图谱加个性化 PageRank 做多跳检索 | 多跳问答最多提升 20%，单步检索比 IRCoT 便宜 10–30 倍、快 6–13 倍；但构图成本与领域迁移需实测。 |
+| [Memory-R1](https://arxiv.org/abs/2508.19828)（2025） | 用强化学习训练 Memory Manager（ADD/UPDATE/DELETE/NOOP）与 Answer Agent | 仅 152 条训练问答即报告跨 LoCoMo、MSC、LongMemEval 的泛化；代价是训练流程、奖励设计与小样本过拟合风险。 |
+
+**关于数字**：Zep 与 Mem0 的论文作者即对应产品的开发者，其对比基线、提示词与调参空间都由作者控制。这类结果应视为“作者报告的可行性证据”，而非中立评测；引用时请连同版本与配置一并说明。
+
 ## 评测与数据
 
 | 基准 | 关注点 | 使用时注意 |
