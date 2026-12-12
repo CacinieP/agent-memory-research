@@ -1,0 +1,25 @@
+文字内容许可：CC BY 4.0
+
+本仓库的文字内容——包括 README.md、CONTRIBUTING.md 以及 docs/ 与
+experiments/README.md 中的调研、综述、分析与结论——采用
+Creative Commons Attribution 4.0 International（CC BY 4.0）许可。
+
+你可以自由地共享（以任何媒介或格式复制、分发）与演绎（修改、转换、再创作），
+包括商业用途，但须遵守署名条件：
+
+  署名 — 你必须给出适当的署名，提供指向本许可的链接，并说明是否作了修改。
+  你可以以任何合理的方式署名，但不得暗示许可方为你或你的使用背书。
+
+完整法律文本（以该页面为准）：
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+许可摘要（非法律文本）：
+https://creativecommons.org/licenses/by/4.0/
+
+免责：本仓库内容仅为研究资料，按“现状”提供，不构成任何明示或暗示的担保，
+也不构成法律、安全或采购建议。
+
+第三方材料除外：仓库中引用的论文、图表、项目代码与商标归各自权利人所有，
+不在本许可覆盖范围内；引用链接与简短概述不改变其原始许可。
+
+代码部分适用 MIT 许可，见 LICENSE。
