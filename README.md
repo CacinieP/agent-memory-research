@@ -17,7 +17,7 @@
 9. [研究方法与待办](docs/06-methodology.md)：来源口径、限制及后续研究。
 10. [术语表](docs/10-glossary.md)：记忆类型、索引、治理与评测的常用词。
 11. [失败模式目录](docs/12-failure-catalog.md)：12 类失败的症状、证据与检测方法。
-12. [可复现对照实验](experiments/README.md)：12 条样本 × 7 策略，含失败样本逐题核对。
+12. [可复现对照实验](experiments/README.md)：12 条样本 × 7 策略，外加删除/越权/投毒三类治理探针。
 
 ## 先看结论
 
