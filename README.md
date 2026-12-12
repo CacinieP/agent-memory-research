@@ -12,8 +12,11 @@
 4. [工业落地](docs/04-industry.md)：真实企业实践、产品能力及证据边界。
 5. [落地方案与实验计划](docs/05-implementation.md)：分阶段架构、指标、数据治理和实验矩阵。
 6. [向量数据库](docs/07-vector-databases.md)：多租户隔离、过滤顺序、删除与版本化、混合检索。
-7. [研究方法与待办](docs/06-methodology.md)：来源口径、限制及后续研究。
-8. [可复现对照实验](experiments/README.md)：12 条样本 × 6 策略，含失败样本逐题核对。
+7. [编码 Agent 记忆](docs/08-coding-agents.md)：CLAUDE.md / AGENTS.md 的加载语义、自动记忆与安全边界。
+8. [多 Agent 共享记忆](docs/09-shared-memory.md)：写冲突、隔离粒度、确定性与可审计。
+9. [研究方法与待办](docs/06-methodology.md)：来源口径、限制及后续研究。
+10. [术语表](docs/10-glossary.md)：记忆类型、索引、治理与评测的常用词。
+11. [可复现对照实验](experiments/README.md)：12 条样本 × 7 策略，含失败样本逐题核对。
 
 ## 先看结论
 
