@@ -124,6 +124,88 @@ def build_d(item: dict, query: str, k: int = 3) -> str:
     return "\n".join(session_text(s) for s in chosen)
 
 
+
+# ------------------------------------------------------- embeddings / expansion
+
+def embed_texts(base_url: str, model: str, texts: list[str], timeout: int = 120) -> list[list[float]]:
+    """调用 Ollama 的 /api/embed（一次批量）。失败抛异常，由调用方降级。"""
+    payload = json.dumps({"model": model, "input": texts}).encode("utf-8")
+    req = urllib.request.Request(
+        f"{base_url.rstrip('/')}/api/embed", data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    vectors = data.get("embeddings") or []
+    if len(vectors) != len(texts):
+        raise ValueError(f"embedding count mismatch: {len(vectors)} vs {len(texts)}")
+    return vectors
+
+
+def cosine(a: list[float], b: list[float]) -> float:
+    dot = sum(x * y for x, y in zip(a, b))
+    na = sum(x * x for x in a) ** 0.5
+    nb = sum(y * y for y in b) ** 0.5
+    return dot / (na * nb) if na and nb else 0.0
+
+
+def expand_query(base_url: str, model: str, query: str, api_key: str | None) -> set[str]:
+    """让模型把问题改写成若干检索短语，用于缓解用词不一致。"""
+    system = "你是检索助手。把用户问题改写成 6 个简短检索短语，每行一个，不要解释。"
+    answer, _ = chat(base_url, model, system, query, api_key, timeout=60)
+    if answer.startswith("__ERROR__"):
+        return set()
+    terms: set[str] = set()
+    for line in answer.splitlines():
+        line = line.strip(" -·\t")
+        if 1 < len(line) <= 20:
+            terms |= bigrams(line)
+    return terms
+
+
+def build_e(item: dict, query_vec: list[float], sess_vecs: list[list[float]], k: int = 3) -> str:
+    scored = [(cosine(query_vec, v), i) for i, v in enumerate(sess_vecs)]
+    scored.sort(key=lambda x: (-x[0], -x[1]))
+    chosen = [item["sessions"][i] for _, i in scored[:k]]
+    last = item["sessions"][-1]
+    if last not in chosen:
+        chosen.append(last)
+    chosen.sort(key=lambda s: s["date"])
+    return "\n".join(session_text(s) for s in chosen)
+
+
+def build_f(item: dict, query: str, extra_terms: set[str], k: int = 3) -> str:
+    q = bigrams(query) | extra_terms
+    scored = []
+    for idx, s in enumerate(item["sessions"]):
+        scored.append((len(q & bigrams(session_text(s))), idx))
+    scored.sort(key=lambda x: (-x[0], -x[1]))
+    chosen = [item["sessions"][i] for _, i in scored[:k]]
+    last = item["sessions"][-1]
+    if last not in chosen:
+        chosen.append(last)
+    chosen.sort(key=lambda s: s["date"])
+    return "\n".join(session_text(s) for s in chosen)
+
+
+def build_g(item: dict, query: str, query_vec: list[float], sess_vecs: list[list[float]],
+            k: int = 3, rrf_k: int = 60) -> str:
+    """倒数排名融合：把词面名次与向量名次合成一个排序。"""
+    n = len(item["sessions"])
+    lex = sorted(range(n), key=lambda i: -len(bigrams(query) & bigrams(session_text(item["sessions"][i]))))
+    vec = sorted(range(n), key=lambda i: -cosine(query_vec, sess_vecs[i]))
+    score = {i: 0.0 for i in range(n)}
+    for rank, i in enumerate(lex):
+        score[i] += 1.0 / (rrf_k + rank + 1)
+    for rank, i in enumerate(vec):
+        score[i] += 1.0 / (rrf_k + rank + 1)
+    chosen = [item["sessions"][i] for i in sorted(range(n), key=lambda i: -score[i])[:k]]
+    last = item["sessions"][-1]
+    if last not in chosen:
+        chosen.append(last)
+    chosen.sort(key=lambda s: s["date"])
+    return "\n".join(session_text(s) for s in chosen)
+
 # -------------------------------------------------------------------- model
 
 def chat(base_url: str, model: str, system: str, user: str,
@@ -175,29 +257,59 @@ def score(item: dict, answer: str) -> bool:
 STRATEGIES = {
     "A": "最近窗口",
     "B": "摘要+窗口",
-    "C": "检索",
-    "D": "检索+时效",
+    "C": "词面检索",
+    "D": "词面检索+时效",
+    "E": "向量检索",
+    "F": "检索+查询改写",
+    "G": "混合检索(RRF)",
 }
 
 
-def context_for(name: str, item: dict, window: int) -> tuple[str, str]:
+def context_for(name: str, item: dict, window: int, prep: dict) -> tuple[str, str]:
     if name == "A":
         return build_a(item, window), SYSTEM_BASE
     if name == "B":
         return build_b(item, window), SYSTEM_BASE
     if name == "C":
         return build_c(item, item["query"]), SYSTEM_BASE
-    return build_d(item, item["query"]), SYSTEM_BASE + SYSTEM_RECENCY
+    if name == "D":
+        return build_d(item, item["query"]), SYSTEM_BASE + SYSTEM_RECENCY
+    if name == "E":
+        got = prep.get(item["id"], {})
+        return build_e(item, got["query_vec"], got["sess_vecs"]), SYSTEM_BASE
+    if name == "G":
+        got = prep.get(item["id"], {})
+        return build_g(item, item["query"], got["query_vec"], got["sess_vecs"]), SYSTEM_BASE
+    return build_f(item, item["query"], prep.get(item["id"], {}).get("terms", set())), SYSTEM_BASE
 
 
 def run(args) -> dict:
     items = load_items(Path(args.dataset))[: args.limit]
     api_key = os.environ.get(args.api_key_env) or None
-    jobs = [(name, item) for item in items for name in STRATEGIES]
+    wanted = [n.strip().upper() for n in args.strategies.split(",") if n.strip()]
+    active = [n for n in STRATEGIES if n in wanted]
+    prep: dict[str, dict] = {i["id"]: {} for i in items}
+
+    if "E" in active or "G" in active:
+        try:
+            for item in items:
+                texts = [session_text(s) for s in item["sessions"]] + [item["query"]]
+                vecs = embed_texts(args.embed_url, args.embed_model, texts)
+                prep[item["id"]]["sess_vecs"] = vecs[:-1]
+                prep[item["id"]]["query_vec"] = vecs[-1]
+        except Exception as exc:  # 没有 embedding 模型时降级，而不是伪造结果
+            print(f"skipping E (vector retrieval): {exc}", file=sys.stderr)
+            active = [n for n in active if n not in ("E", "G")]
+
+    if "F" in active:
+        for item in items:
+            prep[item["id"]]["terms"] = expand_query(args.base_url, args.model, item["query"], api_key)
+
+    jobs = [(name, item) for item in items for name in active]
 
     def work(job):
         name, item = job
-        memory, system = context_for(name, item, args.window)
+        memory, system = context_for(name, item, args.window, prep)
         user = f"记忆：\n{memory}\n\n问题：{item['query']}"
         started = time.perf_counter()
         answer, usage = chat(args.base_url, args.model, system, user, api_key)
@@ -213,7 +325,9 @@ def run(args) -> dict:
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         results = list(pool.map(work, jobs))
     return {"dataset": args.dataset, "model": args.model, "base_url": args.base_url,
-            "window": args.window, "items": len(items), "runs": results}
+            "window": args.window, "items": len(items), "strategies": active,
+            "embed_model": args.embed_model if "E" in active else None,
+            "runs": results}
 
 
 
@@ -230,7 +344,8 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def report(payload: dict, out: Path) -> None:
     runs = payload["runs"]
-    strategies = list(STRATEGIES)
+    strategies = payload.get("strategies") or [n for n in STRATEGIES if any(
+        r["strategy"] == n for r in runs)]
     cats = sorted({r["category"] for r in runs})
 
     def acc(rows):
@@ -297,6 +412,9 @@ def main() -> int:
     ap.add_argument("--api-key-env", default="OPENAI_API_KEY")
     ap.add_argument("--window", type=int, default=600)
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--strategies", default="A,B,C,D,E,F,G")
+    ap.add_argument("--embed-url", default=os.environ.get("EMBED_URL", "http://127.0.0.1:11434"))
+    ap.add_argument("--embed-model", default=os.environ.get("EMBED_MODEL", "nomic-embed-text"))
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--out", default="experiments/results/pilot.md")
     ap.add_argument("--raw", default="experiments/results/raw.json")

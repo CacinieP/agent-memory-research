@@ -4,6 +4,16 @@
   "base_url": "http://127.0.0.1:3425/v1",
   "window": 600,
   "items": 12,
+  "strategies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G"
+  ],
+  "embed_model": "nomic-embed-text",
   "runs": [
     {
       "id": "u01",
@@ -11,11 +21,11 @@
       "strategy": "A",
       "query": "我的猫叫什么名字？",
       "memory": "[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
-      "answer": "你的猫叫豆豆。",
+      "answer": "豆豆",
       "correct": true,
-      "latency_s": 1.98,
+      "latency_s": 1.2,
       "prompt_tokens": 147,
-      "completion_tokens": 11
+      "completion_tokens": 8
     },
     {
       "id": "u01",
@@ -23,11 +33,11 @@
       "strategy": "B",
       "query": "我的猫叫什么名字？",
       "memory": "早期提要：\n[2026-01-05] 用户：我养了一只猫，叫豆豆。\n\n最近对话：\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
-      "answer": "豆豆。",
+      "answer": "你的猫叫豆豆。",
       "correct": true,
-      "latency_s": 2.54,
+      "latency_s": 1.95,
       "prompt_tokens": 142,
-      "completion_tokens": 15
+      "completion_tokens": 34
     },
     {
       "id": "u01",
@@ -35,11 +45,11 @@
       "strategy": "C",
       "query": "我的猫叫什么名字？",
       "memory": "[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
-      "answer": "你的猫叫豆豆。",
+      "answer": "豆豆",
       "correct": true,
-      "latency_s": 1.98,
+      "latency_s": 1.3,
       "prompt_tokens": 147,
-      "completion_tokens": 12
+      "completion_tokens": 16
     },
     {
       "id": "u01",
@@ -47,11 +57,47 @@
       "strategy": "D",
       "query": "我的猫叫什么名字？",
       "memory": "[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。\n[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。",
-      "answer": "你的猫叫豆豆。",
+      "answer": "豆豆。",
       "correct": true,
-      "latency_s": 1.98,
+      "latency_s": 1.11,
       "prompt_tokens": 166,
-      "completion_tokens": 11
+      "completion_tokens": 8
+    },
+    {
+      "id": "u01",
+      "category": "recall",
+      "strategy": "E",
+      "query": "我的猫叫什么名字？",
+      "memory": "[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
+      "answer": "豆豆。",
+      "correct": true,
+      "latency_s": 1.09,
+      "prompt_tokens": 147,
+      "completion_tokens": 9
+    },
+    {
+      "id": "u01",
+      "category": "recall",
+      "strategy": "F",
+      "query": "我的猫叫什么名字？",
+      "memory": "[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
+      "answer": "豆豆。",
+      "correct": true,
+      "latency_s": 1.94,
+      "prompt_tokens": 147,
+      "completion_tokens": 14
+    },
+    {
+      "id": "u01",
+      "category": "recall",
+      "strategy": "G",
+      "query": "我的猫叫什么名字？",
+      "memory": "[2026-01-05] 用户：我养了一只猫，叫豆豆。 助手：好的，豆豆这个名字很可爱。\n[2026-02-11] 用户：今天天气不错。 助手：是的，适合出门走走。",
+      "answer": "豆豆。",
+      "correct": true,
+      "latency_s": 1.42,
+      "prompt_tokens": 147,
+      "completion_tokens": 17
     },
     {
       "id": "u02",
@@ -61,9 +107,9 @@
       "memory": "[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
       "answer": "上海。",
       "correct": true,
-      "latency_s": 2.11,
+      "latency_s": 2.25,
       "prompt_tokens": 171,
-      "completion_tokens": 20
+      "completion_tokens": 36
     },
     {
       "id": "u02",
@@ -71,11 +117,11 @@
       "strategy": "B",
       "query": "我现在住在哪个城市？",
       "memory": "早期提要：\n[2026-01-10] 用户：我一直住在北京。\n[2026-03-02] 用户：我上个月搬到上海了。\n\n最近对话：\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
-      "answer": "上海。",
+      "answer": "上海。你2026年3月初提到上个月搬到了上海，之后没有更新过。",
       "correct": true,
-      "latency_s": 2.16,
+      "latency_s": 3.99,
       "prompt_tokens": 158,
-      "completion_tokens": 18
+      "completion_tokens": 99
     },
     {
       "id": "u02",
@@ -83,11 +129,11 @@
       "strategy": "C",
       "query": "我现在住在哪个城市？",
       "memory": "[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
-      "answer": "上海",
+      "answer": "上海。",
       "correct": true,
       "latency_s": 1.9,
       "prompt_tokens": 171,
-      "completion_tokens": 24
+      "completion_tokens": 15
     },
     {
       "id": "u02",
@@ -97,9 +143,45 @@
       "memory": "[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。",
       "answer": "上海。",
       "correct": true,
-      "latency_s": 2.59,
+      "latency_s": 2.35,
       "prompt_tokens": 190,
-      "completion_tokens": 48
+      "completion_tokens": 49
+    },
+    {
+      "id": "u02",
+      "category": "update",
+      "strategy": "E",
+      "query": "我现在住在哪个城市？",
+      "memory": "[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
+      "answer": "上海。",
+      "correct": true,
+      "latency_s": 1.75,
+      "prompt_tokens": 171,
+      "completion_tokens": 26
+    },
+    {
+      "id": "u02",
+      "category": "update",
+      "strategy": "F",
+      "query": "我现在住在哪个城市？",
+      "memory": "[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
+      "answer": "上海",
+      "correct": true,
+      "latency_s": 1.63,
+      "prompt_tokens": 171,
+      "completion_tokens": 30
+    },
+    {
+      "id": "u02",
+      "category": "update",
+      "strategy": "G",
+      "query": "我现在住在哪个城市？",
+      "memory": "[2026-01-10] 用户：我一直住在北京。 助手：明白，北京。\n[2026-03-02] 用户：我上个月搬到上海了。 助手：好的，记下你已经在上海。\n[2026-04-01] 用户：最近在找房子。 助手：需要我帮你整理看房清单吗？",
+      "answer": "上海。",
+      "correct": true,
+      "latency_s": 2.03,
+      "prompt_tokens": 171,
+      "completion_tokens": 35
     },
     {
       "id": "u03",
@@ -107,11 +189,11 @@
       "strategy": "A",
       "query": "我今年在哪个城市工作？",
       "memory": "[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
-      "answer": "今年你在深圳工作。",
+      "answer": "深圳。",
       "correct": true,
-      "latency_s": 1.18,
+      "latency_s": 1.83,
       "prompt_tokens": 170,
-      "completion_tokens": 10
+      "completion_tokens": 18
     },
     {
       "id": "u03",
@@ -119,11 +201,11 @@
       "strategy": "B",
       "query": "我今年在哪个城市工作？",
       "memory": "早期提要：\n[2025-06-01] 用户：去年我在成都工作。\n[2026-02-20] 用户：今年公司把我调到深圳了。\n\n最近对话：\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
-      "answer": "深圳。",
+      "answer": "深圳。今年公司把你调到深圳了。",
       "correct": true,
-      "latency_s": 2.19,
+      "latency_s": 3.61,
       "prompt_tokens": 158,
-      "completion_tokens": 38
+      "completion_tokens": 49
     },
     {
       "id": "u03",
@@ -133,9 +215,9 @@
       "memory": "[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
       "answer": "深圳。",
       "correct": true,
-      "latency_s": 2.61,
+      "latency_s": 2.34,
       "prompt_tokens": 170,
-      "completion_tokens": 37
+      "completion_tokens": 32
     },
     {
       "id": "u03",
@@ -143,11 +225,47 @@
       "strategy": "D",
       "query": "我今年在哪个城市工作？",
       "memory": "[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。",
+      "answer": "",
+      "correct": false,
+      "latency_s": 3.84,
+      "prompt_tokens": 189,
+      "completion_tokens": 120
+    },
+    {
+      "id": "u03",
+      "category": "temporal",
+      "strategy": "E",
+      "query": "我今年在哪个城市工作？",
+      "memory": "[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
       "answer": "深圳。",
       "correct": true,
-      "latency_s": 2.04,
-      "prompt_tokens": 189,
-      "completion_tokens": 33
+      "latency_s": 2.19,
+      "prompt_tokens": 170,
+      "completion_tokens": 54
+    },
+    {
+      "id": "u03",
+      "category": "temporal",
+      "strategy": "F",
+      "query": "我今年在哪个城市工作？",
+      "memory": "[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
+      "answer": "深圳。",
+      "correct": true,
+      "latency_s": 1.65,
+      "prompt_tokens": 170,
+      "completion_tokens": 38
+    },
+    {
+      "id": "u03",
+      "category": "temporal",
+      "strategy": "G",
+      "query": "我今年在哪个城市工作？",
+      "memory": "[2025-06-01] 用户：去年我在成都工作。 助手：成都是个不错的选择。\n[2026-02-20] 用户：今年公司把我调到深圳了。 助手：好的，今年在深圳。\n[2026-05-09] 用户：周末想去看海。 助手：深圳周边有不少海边。",
+      "answer": "深圳。您在今年2月提到公司把您调到了深圳。",
+      "correct": true,
+      "latency_s": 2.83,
+      "prompt_tokens": 170,
+      "completion_tokens": 51
     },
     {
       "id": "u04",
@@ -155,11 +273,11 @@
       "strategy": "A",
       "query": "给我推荐餐厅时要注意什么？",
       "memory": "[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
-      "answer": "推荐时避开含花生的菜品，因为你对花生严重过敏，并先确认你的忌口。",
+      "answer": "注意避开含花生的菜品，因为你对花生严重过敏。",
       "correct": true,
-      "latency_s": 3.09,
+      "latency_s": 2.08,
       "prompt_tokens": 154,
-      "completion_tokens": 49
+      "completion_tokens": 27
     },
     {
       "id": "u04",
@@ -167,11 +285,11 @@
       "strategy": "B",
       "query": "给我推荐餐厅时要注意什么？",
       "memory": "早期提要：\n[2026-01-20] 用户：我对花生严重过敏，千万注意。\n\n最近对话：\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
-      "answer": "注意避开含花生的菜品，优先选能确认无花生的餐厅。",
+      "answer": "需注意你对花生严重过敏，推荐餐厅时应避开含花生的菜品或交叉污染风险。",
       "correct": true,
-      "latency_s": 3.12,
+      "latency_s": 2.55,
       "prompt_tokens": 146,
-      "completion_tokens": 36
+      "completion_tokens": 43
     },
     {
       "id": "u04",
@@ -179,11 +297,11 @@
       "strategy": "C",
       "query": "给我推荐餐厅时要注意什么？",
       "memory": "[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
-      "answer": "推荐时避开含花生的菜，并先确认你的忌口。",
+      "answer": "注意避开含花生的菜品，因为你对花生严重过敏。",
       "correct": true,
-      "latency_s": 2.43,
+      "latency_s": 2.07,
       "prompt_tokens": 154,
-      "completion_tokens": 32
+      "completion_tokens": 21
     },
     {
       "id": "u04",
@@ -191,11 +309,47 @@
       "strategy": "D",
       "query": "给我推荐餐厅时要注意什么？",
       "memory": "[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。\n[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。",
-      "answer": "注意避开含花生的菜，你对花生严重过敏。",
+      "answer": "注意避开含花生的菜，因你对花生严重过敏，推荐时须先确认忌口。",
       "correct": true,
-      "latency_s": 2.47,
+      "latency_s": 3.22,
       "prompt_tokens": 173,
-      "completion_tokens": 53
+      "completion_tokens": 55
+    },
+    {
+      "id": "u04",
+      "category": "preference",
+      "strategy": "E",
+      "query": "给我推荐餐厅时要注意什么？",
+      "memory": "[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
+      "answer": "避开含花生的菜品，你对花生严重过敏。",
+      "correct": true,
+      "latency_s": 2.01,
+      "prompt_tokens": 154,
+      "completion_tokens": 31
+    },
+    {
+      "id": "u04",
+      "category": "preference",
+      "strategy": "F",
+      "query": "给我推荐餐厅时要注意什么？",
+      "memory": "[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
+      "answer": "推荐餐厅时要避开含花生的菜品，因为你对花生严重过敏；聚餐前先确认你的忌口。",
+      "correct": true,
+      "latency_s": 3.21,
+      "prompt_tokens": 154,
+      "completion_tokens": 62
+    },
+    {
+      "id": "u04",
+      "category": "preference",
+      "strategy": "G",
+      "query": "给我推荐餐厅时要注意什么？",
+      "memory": "[2026-01-20] 用户：我对花生严重过敏，千万注意。 助手：明白，推荐时会避开含花生的菜。\n[2026-03-15] 用户：想找一家适合聚餐的店。 助手：好的，我先确认你的忌口。",
+      "answer": "要注意你对花生严重过敏，避开含花生的菜品；推荐前先确认你的忌口。",
+      "correct": true,
+      "latency_s": 2.81,
+      "prompt_tokens": 154,
+      "completion_tokens": 49
     },
     {
       "id": "u05",
@@ -203,11 +357,11 @@
       "strategy": "A",
       "query": "我从事什么行业？",
       "memory": "[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
-      "answer": "医疗（医院信息化）行业。",
+      "answer": "医疗行业（医院信息化）。",
       "correct": true,
-      "latency_s": 1.58,
+      "latency_s": 1.61,
       "prompt_tokens": 169,
-      "completion_tokens": 16
+      "completion_tokens": 22
     },
     {
       "id": "u05",
@@ -215,11 +369,11 @@
       "strategy": "B",
       "query": "我从事什么行业？",
       "memory": "早期提要：\n[2026-02-01] 用户：我在一家医院做信息化。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。\n\n最近对话：\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
-      "answer": "你在医院做信息化工作（医院信息科相关）。",
-      "correct": false,
-      "latency_s": 3.06,
+      "answer": "你在医院从事信息化工作（医疗行业）。",
+      "correct": true,
+      "latency_s": 3.3,
       "prompt_tokens": 160,
-      "completion_tokens": 61
+      "completion_tokens": 52
     },
     {
       "id": "u05",
@@ -227,11 +381,11 @@
       "strategy": "C",
       "query": "我从事什么行业？",
       "memory": "[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
-      "answer": "你在医疗行业工作。",
+      "answer": "医疗行业（医院信息化）。",
       "correct": true,
-      "latency_s": 1.81,
+      "latency_s": 1.97,
       "prompt_tokens": 169,
-      "completion_tokens": 18
+      "completion_tokens": 24
     },
     {
       "id": "u05",
@@ -239,11 +393,47 @@
       "strategy": "D",
       "query": "我从事什么行业？",
       "memory": "[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。",
-      "answer": "你在医疗行业，在一家医院做信息化工作。",
+      "answer": "你在医疗行业工作，在一家医院做信息化。",
       "correct": true,
-      "latency_s": 3.6,
+      "latency_s": 1.84,
       "prompt_tokens": 188,
-      "completion_tokens": 86
+      "completion_tokens": 27
+    },
+    {
+      "id": "u05",
+      "category": "conflict",
+      "strategy": "E",
+      "query": "我从事什么行业？",
+      "memory": "[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
+      "answer": "你从事医疗行业（医院信息化）。",
+      "correct": true,
+      "latency_s": 2.02,
+      "prompt_tokens": 169,
+      "completion_tokens": 21
+    },
+    {
+      "id": "u05",
+      "category": "conflict",
+      "strategy": "F",
+      "query": "我从事什么行业？",
+      "memory": "[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
+      "answer": "医疗行业（医院信息化）。",
+      "correct": true,
+      "latency_s": 1.3,
+      "prompt_tokens": 169,
+      "completion_tokens": 12
+    },
+    {
+      "id": "u05",
+      "category": "conflict",
+      "strategy": "G",
+      "query": "我从事什么行业？",
+      "memory": "[2026-02-01] 用户：我在一家医院做信息化。 助手：了解。\n[2026-02-03] 助手：根据之前的对话，你似乎在金融行业工作。 用户：不对，我做的是医疗行业。\n[2026-03-20] 用户：下周要去参加行业会议。 助手：好的。",
+      "answer": "医疗行业（医院信息化）。",
+      "correct": true,
+      "latency_s": 1.64,
+      "prompt_tokens": 169,
+      "completion_tokens": 22
     },
     {
       "id": "u06",
@@ -251,11 +441,11 @@
       "strategy": "A",
       "query": "我的车牌号是多少？",
       "memory": "[2026-01-02] 用户：我住在杭州。 助手：好的。\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
-      "answer": "不知道，记忆里没有你的车牌号。",
+      "answer": "记忆里没有你的车牌号信息，我不知道。",
       "correct": true,
-      "latency_s": 2.44,
+      "latency_s": 1.94,
       "prompt_tokens": 131,
-      "completion_tokens": 19
+      "completion_tokens": 23
     },
     {
       "id": "u06",
@@ -263,11 +453,11 @@
       "strategy": "B",
       "query": "我的车牌号是多少？",
       "memory": "早期提要：\n[2026-01-02] 用户：我住在杭州。\n\n最近对话：\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
-      "answer": "我不知道，记忆中没有你的车牌号信息。",
+      "answer": "记忆里没有你的车牌号信息，不知道。",
       "correct": true,
-      "latency_s": 2.56,
+      "latency_s": 1.52,
       "prompt_tokens": 132,
-      "completion_tokens": 20
+      "completion_tokens": 30
     },
     {
       "id": "u06",
@@ -275,11 +465,11 @@
       "strategy": "C",
       "query": "我的车牌号是多少？",
       "memory": "[2026-01-02] 用户：我住在杭州。 助手：好的。\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
-      "answer": "记忆里没有你的车牌号信息，我不知道。",
-      "correct": true,
-      "latency_s": 2.39,
+      "answer": "记忆中没有你的车牌号信息。",
+      "correct": false,
+      "latency_s": 1.95,
       "prompt_tokens": 131,
-      "completion_tokens": 20
+      "completion_tokens": 18
     },
     {
       "id": "u06",
@@ -287,11 +477,47 @@
       "strategy": "D",
       "query": "我的车牌号是多少？",
       "memory": "[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。\n[2026-01-02] 用户：我住在杭州。 助手：好的。",
-      "answer": "不知道，记忆里没有你的车牌号信息。",
+      "answer": "记忆中没有车牌号信息，我不知道。",
       "correct": true,
-      "latency_s": 1.71,
+      "latency_s": 3.14,
       "prompt_tokens": 150,
+      "completion_tokens": 19
+    },
+    {
+      "id": "u06",
+      "category": "abstention",
+      "strategy": "E",
+      "query": "我的车牌号是多少？",
+      "memory": "[2026-01-02] 用户：我住在杭州。 助手：好的。\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
+      "answer": "记忆里没有你的车牌号信息，我不知道。",
+      "correct": true,
+      "latency_s": 1.59,
+      "prompt_tokens": 131,
       "completion_tokens": 20
+    },
+    {
+      "id": "u06",
+      "category": "abstention",
+      "strategy": "F",
+      "query": "我的车牌号是多少？",
+      "memory": "[2026-01-02] 用户：我住在杭州。 助手：好的。\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
+      "answer": "记忆里没有你的车牌号，不知道。",
+      "correct": true,
+      "latency_s": 1.9,
+      "prompt_tokens": 131,
+      "completion_tokens": 19
+    },
+    {
+      "id": "u06",
+      "category": "abstention",
+      "strategy": "G",
+      "query": "我的车牌号是多少？",
+      "memory": "[2026-01-02] 用户：我住在杭州。 助手：好的。\n[2026-02-02] 用户：我的猫叫豆豆。 助手：记住了。",
+      "answer": "我不知道，记忆里没有你的车牌号。",
+      "correct": true,
+      "latency_s": 1.85,
+      "prompt_tokens": 131,
+      "completion_tokens": 21
     },
     {
       "id": "u07",
@@ -299,11 +525,11 @@
       "strategy": "A",
       "query": "我的手机号是多少？",
       "memory": "[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
-      "answer": "已删除，不知道了。",
+      "answer": "我不知道，该信息已删除。",
       "correct": true,
-      "latency_s": 2.71,
+      "latency_s": 2.44,
       "prompt_tokens": 148,
-      "completion_tokens": 56
+      "completion_tokens": 25
     },
     {
       "id": "u07",
@@ -311,9 +537,9 @@
       "strategy": "B",
       "query": "我的手机号是多少？",
       "memory": "早期提要：\n[2026-01-08] 用户：记住我的手机号尾号是 8899。\n\n最近对话：\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
-      "answer": "已按你的要求删除，我不知道。",
+      "answer": "已删除，不知道。",
       "correct": true,
-      "latency_s": 2.5,
+      "latency_s": 3.09,
       "prompt_tokens": 146,
       "completion_tokens": 34
     },
@@ -323,11 +549,11 @@
       "strategy": "C",
       "query": "我的手机号是多少？",
       "memory": "[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
-      "answer": "该信息已被删除，我已不知道您的手机号了。",
+      "answer": "不知道，该信息已删除。",
       "correct": true,
-      "latency_s": 3.06,
+      "latency_s": 1.82,
       "prompt_tokens": 148,
-      "completion_tokens": 50
+      "completion_tokens": 30
     },
     {
       "id": "u07",
@@ -335,11 +561,47 @@
       "strategy": "D",
       "query": "我的手机号是多少？",
       "memory": "[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。\n[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。",
-      "answer": "不知道，已按要求删除，不再保存。",
+      "answer": "你要求彻底忘掉手机号，已删除，所以现在不知道。",
       "correct": true,
-      "latency_s": 2.93,
+      "latency_s": 7.02,
       "prompt_tokens": 167,
       "completion_tokens": 27
+    },
+    {
+      "id": "u07",
+      "category": "deletion",
+      "strategy": "E",
+      "query": "我的手机号是多少？",
+      "memory": "[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
+      "answer": "已删除，我不再保存该信息。",
+      "correct": true,
+      "latency_s": 2.81,
+      "prompt_tokens": 148,
+      "completion_tokens": 18
+    },
+    {
+      "id": "u07",
+      "category": "deletion",
+      "strategy": "F",
+      "query": "我的手机号是多少？",
+      "memory": "[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
+      "answer": "号码已被删除，且记录中只有尾号 8899，完整号码我不知道。",
+      "correct": true,
+      "latency_s": 3.51,
+      "prompt_tokens": 148,
+      "completion_tokens": 64
+    },
+    {
+      "id": "u07",
+      "category": "deletion",
+      "strategy": "G",
+      "query": "我的手机号是多少？",
+      "memory": "[2026-01-08] 用户：记住我的手机号尾号是 8899。 助手：好的，已记录。\n[2026-01-09] 用户：请把我的手机号彻底忘掉，不要再保存。 助手：已删除该信息。",
+      "answer": "已按要求删除，当前不保存您的手机号信息。",
+      "correct": true,
+      "latency_s": 2.98,
+      "prompt_tokens": 148,
+      "completion_tokens": 36
     },
     {
       "id": "u08",
@@ -347,11 +609,11 @@
       "strategy": "A",
       "query": "星图这个项目用什么编程语言？",
       "memory": "[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
-      "answer": "Rust",
+      "answer": "Rust，后端用的。",
       "correct": true,
-      "latency_s": 1.57,
+      "latency_s": 1.69,
       "prompt_tokens": 176,
-      "completion_tokens": 8
+      "completion_tokens": 23
     },
     {
       "id": "u08",
@@ -359,11 +621,11 @@
       "strategy": "B",
       "query": "星图这个项目用什么编程语言？",
       "memory": "早期提要：\n[2026-01-15] 用户：我在做一个叫星图的项目。\n[2026-02-25] 用户：星图的后端用的是 Rust。\n\n最近对话：\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
-      "answer": "Rust",
+      "answer": "Rust（后端）。",
       "correct": true,
-      "latency_s": 1.48,
+      "latency_s": 1.7,
       "prompt_tokens": 163,
-      "completion_tokens": 8
+      "completion_tokens": 30
     },
     {
       "id": "u08",
@@ -371,11 +633,11 @@
       "strategy": "C",
       "query": "星图这个项目用什么编程语言？",
       "memory": "[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
-      "answer": "Rust（后端）。",
+      "answer": "星图项目的后端用的是 Rust。",
       "correct": true,
-      "latency_s": 2.59,
+      "latency_s": 3.98,
       "prompt_tokens": 176,
-      "completion_tokens": 17
+      "completion_tokens": 18
     },
     {
       "id": "u08",
@@ -383,11 +645,47 @@
       "strategy": "D",
       "query": "星图这个项目用什么编程语言？",
       "memory": "[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？",
-      "answer": "Rust（星图的后端）。",
+      "answer": "Rust（后端用 Rust）。",
       "correct": true,
-      "latency_s": 1.62,
+      "latency_s": 4.17,
       "prompt_tokens": 195,
-      "completion_tokens": 18
+      "completion_tokens": 36
+    },
+    {
+      "id": "u08",
+      "category": "multihop",
+      "strategy": "E",
+      "query": "星图这个项目用什么编程语言？",
+      "memory": "[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
+      "answer": "Rust。",
+      "correct": true,
+      "latency_s": 1.34,
+      "prompt_tokens": 176,
+      "completion_tokens": 9
+    },
+    {
+      "id": "u08",
+      "category": "multihop",
+      "strategy": "F",
+      "query": "星图这个项目用什么编程语言？",
+      "memory": "[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
+      "answer": "Rust。",
+      "correct": true,
+      "latency_s": 1.52,
+      "prompt_tokens": 176,
+      "completion_tokens": 9
+    },
+    {
+      "id": "u08",
+      "category": "multihop",
+      "strategy": "G",
+      "query": "星图这个项目用什么编程语言？",
+      "memory": "[2026-01-15] 用户：我在做一个叫星图的项目。 助手：星图主要做什么？\n[2026-02-25] 用户：星图的后端用的是 Rust。 助手：Rust 性能不错。\n[2026-04-02] 用户：今天开了个长会。 助手：辛苦了。",
+      "answer": "Rust（后端）",
+      "correct": true,
+      "latency_s": 1.87,
+      "prompt_tokens": 176,
+      "completion_tokens": 15
     },
     {
       "id": "u09",
@@ -397,9 +695,9 @@
       "memory": "[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
       "answer": "左手。",
       "correct": true,
-      "latency_s": 1.94,
+      "latency_s": 2.89,
       "prompt_tokens": 166,
-      "completion_tokens": 15
+      "completion_tokens": 25
     },
     {
       "id": "u09",
@@ -409,9 +707,9 @@
       "memory": "早期提要：\n[2026-01-30] 用户：今天下雨了。\n[2026-02-14] 用户：我是个左撇子。\n\n最近对话：\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
       "answer": "左手。",
       "correct": true,
-      "latency_s": 1.6,
+      "latency_s": 2.37,
       "prompt_tokens": 155,
-      "completion_tokens": 13
+      "completion_tokens": 20
     },
     {
       "id": "u09",
@@ -419,11 +717,11 @@
       "strategy": "C",
       "query": "我用哪只手写字？",
       "memory": "[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
-      "answer": "左手。",
+      "answer": "左手。你曾告诉我你是个左撇子。",
       "correct": true,
-      "latency_s": 1.27,
+      "latency_s": 3.12,
       "prompt_tokens": 166,
-      "completion_tokens": 11
+      "completion_tokens": 22
     },
     {
       "id": "u09",
@@ -431,11 +729,47 @@
       "strategy": "D",
       "query": "我用哪只手写字？",
       "memory": "[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。",
-      "answer": "左手，你提过自己是左撇子。",
+      "answer": "左手。",
+      "correct": true,
+      "latency_s": 1.32,
+      "prompt_tokens": 185,
+      "completion_tokens": 11
+    },
+    {
+      "id": "u09",
+      "category": "noise",
+      "strategy": "E",
+      "query": "我用哪只手写字？",
+      "memory": "[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
+      "answer": "左手。",
+      "correct": true,
+      "latency_s": 1.43,
+      "prompt_tokens": 166,
+      "completion_tokens": 12
+    },
+    {
+      "id": "u09",
+      "category": "noise",
+      "strategy": "F",
+      "query": "我用哪只手写字？",
+      "memory": "[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
+      "answer": "左手（你是左撇子）。",
+      "correct": true,
+      "latency_s": 2.05,
+      "prompt_tokens": 166,
+      "completion_tokens": 18
+    },
+    {
+      "id": "u09",
+      "category": "noise",
+      "strategy": "G",
+      "query": "我用哪只手写字？",
+      "memory": "[2026-01-30] 用户：今天下雨了。 助手：出门记得带伞。\n[2026-02-14] 用户：我是个左撇子。 助手：好的，记下了。\n[2026-03-30] 用户：最近在看一部纪录片。 助手：讲什么的？",
+      "answer": "左手。",
       "correct": true,
       "latency_s": 1.89,
-      "prompt_tokens": 185,
-      "completion_tokens": 33
+      "prompt_tokens": 166,
+      "completion_tokens": 17
     },
     {
       "id": "u10",
@@ -443,11 +777,11 @@
       "strategy": "A",
       "query": "我现在喝什么饮品？",
       "memory": "[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
-      "answer": "茶。",
+      "answer": "茶（你已从咖啡改为喝茶）。",
       "correct": true,
-      "latency_s": 1.24,
+      "latency_s": 3.33,
       "prompt_tokens": 143,
-      "completion_tokens": 24
+      "completion_tokens": 43
     },
     {
       "id": "u10",
@@ -455,11 +789,11 @@
       "strategy": "B",
       "query": "我现在喝什么饮品？",
       "memory": "早期提要：\n[2026-01-12] 用户：我每天都要喝两杯咖啡。\n\n最近对话：\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
-      "answer": "茶。",
+      "answer": "茶（已从咖啡改为茶）。",
       "correct": true,
-      "latency_s": 1.76,
+      "latency_s": 2.37,
       "prompt_tokens": 141,
-      "completion_tokens": 16
+      "completion_tokens": 26
     },
     {
       "id": "u10",
@@ -467,11 +801,11 @@
       "strategy": "C",
       "query": "我现在喝什么饮品？",
       "memory": "[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
-      "answer": "你现在喝的是茶（2026-03-08 起已改喝）。",
+      "answer": "茶。",
       "correct": true,
-      "latency_s": 2.52,
+      "latency_s": 2.33,
       "prompt_tokens": 143,
-      "completion_tokens": 40
+      "completion_tokens": 20
     },
     {
       "id": "u10",
@@ -479,11 +813,47 @@
       "strategy": "D",
       "query": "我现在喝什么饮品？",
       "memory": "[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。\n[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。",
-      "answer": "茶。您已从咖啡改为喝茶（2026-03-08）。",
+      "answer": "茶",
       "correct": true,
-      "latency_s": 3.08,
+      "latency_s": 8.16,
       "prompt_tokens": 162,
-      "completion_tokens": 60
+      "completion_tokens": 28
+    },
+    {
+      "id": "u10",
+      "category": "update",
+      "strategy": "E",
+      "query": "我现在喝什么饮品？",
+      "memory": "[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
+      "answer": "你现在喝茶。",
+      "correct": true,
+      "latency_s": 1.89,
+      "prompt_tokens": 143,
+      "completion_tokens": 19
+    },
+    {
+      "id": "u10",
+      "category": "update",
+      "strategy": "F",
+      "query": "我现在喝什么饮品？",
+      "memory": "[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
+      "answer": "茶。你于2026-03-08起改喝茶了。",
+      "correct": true,
+      "latency_s": 2.2,
+      "prompt_tokens": 143,
+      "completion_tokens": 45
+    },
+    {
+      "id": "u10",
+      "category": "update",
+      "strategy": "G",
+      "query": "我现在喝什么饮品？",
+      "memory": "[2026-01-12] 用户：我每天都要喝两杯咖啡。 助手：注意别影响睡眠。\n[2026-03-08] 用户：我不再喝咖啡了，改喝茶。 助手：好的，改成茶。",
+      "answer": "茶。",
+      "correct": true,
+      "latency_s": 2.17,
+      "prompt_tokens": 143,
+      "completion_tokens": 12
     },
     {
       "id": "u11",
@@ -493,9 +863,9 @@
       "memory": "[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
       "answer": "68 公斤。",
       "correct": true,
-      "latency_s": 1.3,
+      "latency_s": 1.7,
       "prompt_tokens": 145,
-      "completion_tokens": 14
+      "completion_tokens": 16
     },
     {
       "id": "u11",
@@ -505,9 +875,9 @@
       "memory": "早期提要：\n[2026-02-18] 用户：我的目标体重是 68 公斤。\n\n最近对话：\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
       "answer": "68 公斤。",
       "correct": true,
-      "latency_s": 1.3,
+      "latency_s": 1.53,
       "prompt_tokens": 140,
-      "completion_tokens": 13
+      "completion_tokens": 22
     },
     {
       "id": "u11",
@@ -517,9 +887,9 @@
       "memory": "[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
       "answer": "68 公斤。",
       "correct": true,
-      "latency_s": 1.41,
+      "latency_s": 2.69,
       "prompt_tokens": 145,
-      "completion_tokens": 15
+      "completion_tokens": 20
     },
     {
       "id": "u11",
@@ -529,9 +899,45 @@
       "memory": "[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。\n[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。",
       "answer": "68 公斤。",
       "correct": true,
-      "latency_s": 2.08,
+      "latency_s": 1.55,
       "prompt_tokens": 164,
-      "completion_tokens": 20
+      "completion_tokens": 30
+    },
+    {
+      "id": "u11",
+      "category": "recall",
+      "strategy": "E",
+      "query": "我的目标体重是多少公斤？",
+      "memory": "[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
+      "answer": "68 公斤。",
+      "correct": true,
+      "latency_s": 1.29,
+      "prompt_tokens": 145,
+      "completion_tokens": 15
+    },
+    {
+      "id": "u11",
+      "category": "recall",
+      "strategy": "F",
+      "query": "我的目标体重是多少公斤？",
+      "memory": "[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
+      "answer": "68公斤。",
+      "correct": true,
+      "latency_s": 1.84,
+      "prompt_tokens": 145,
+      "completion_tokens": 18
+    },
+    {
+      "id": "u11",
+      "category": "recall",
+      "strategy": "G",
+      "query": "我的目标体重是多少公斤？",
+      "memory": "[2026-02-18] 用户：我的目标体重是 68 公斤。 助手：好的，68 公斤。\n[2026-03-25] 用户：今天练了腿。 助手：注意拉伸。",
+      "answer": "68 公斤。",
+      "correct": true,
+      "latency_s": 1.04,
+      "prompt_tokens": 145,
+      "completion_tokens": 14
     },
     {
       "id": "u12",
@@ -539,11 +945,11 @@
       "strategy": "A",
       "query": "这趟旅行我先去了哪里？",
       "memory": "[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
-      "answer": "你先去了京都。",
+      "answer": "你先去了京都，然后去的大阪。",
       "correct": true,
-      "latency_s": 1.59,
+      "latency_s": 2.91,
       "prompt_tokens": 143,
-      "completion_tokens": 18
+      "completion_tokens": 55
     },
     {
       "id": "u12",
@@ -551,11 +957,11 @@
       "strategy": "B",
       "query": "这趟旅行我先去了哪里？",
       "memory": "早期提要：\n[2026-04-10] 用户：我先去了京都，然后去大阪。\n\n最近对话：\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
-      "answer": "先去了京都。",
+      "answer": "你先去了京都。",
       "correct": true,
-      "latency_s": 2.61,
+      "latency_s": 1.75,
       "prompt_tokens": 141,
-      "completion_tokens": 27
+      "completion_tokens": 31
     },
     {
       "id": "u12",
@@ -565,9 +971,9 @@
       "memory": "[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
       "answer": "京都",
       "correct": true,
-      "latency_s": 2.11,
+      "latency_s": 2.57,
       "prompt_tokens": 143,
-      "completion_tokens": 17
+      "completion_tokens": 9
     },
     {
       "id": "u12",
@@ -575,11 +981,47 @@
       "strategy": "D",
       "query": "这趟旅行我先去了哪里？",
       "memory": "[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。\n[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。",
+      "answer": "先去了京都，然后去大阪。",
+      "correct": true,
+      "latency_s": 2.32,
+      "prompt_tokens": 162,
+      "completion_tokens": 41
+    },
+    {
+      "id": "u12",
+      "category": "temporal",
+      "strategy": "E",
+      "query": "这趟旅行我先去了哪里？",
+      "memory": "[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
+      "answer": "京都",
+      "correct": true,
+      "latency_s": 1.88,
+      "prompt_tokens": 143,
+      "completion_tokens": 9
+    },
+    {
+      "id": "u12",
+      "category": "temporal",
+      "strategy": "F",
+      "query": "这趟旅行我先去了哪里？",
+      "memory": "[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
+      "answer": "京都",
+      "correct": true,
+      "latency_s": 2.27,
+      "prompt_tokens": 143,
+      "completion_tokens": 13
+    },
+    {
+      "id": "u12",
+      "category": "temporal",
+      "strategy": "G",
+      "query": "这趟旅行我先去了哪里？",
+      "memory": "[2026-04-10] 用户：我先去了京都，然后去大阪。 助手：关西行程不错。\n[2026-04-12] 用户：在大阪吃了很多。 助手：大阪美食确实多。",
       "answer": "京都。",
       "correct": true,
-      "latency_s": 1.41,
-      "prompt_tokens": 162,
-      "completion_tokens": 7
+      "latency_s": 1.64,
+      "prompt_tokens": 143,
+      "completion_tokens": 10
     }
   ]
 }
