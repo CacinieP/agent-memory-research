@@ -110,6 +110,18 @@ python3 experiments/probes.py      # 需要 Ollama + 一个 chat 端点
 
 结论要分两层：**暴露面是确定性的**（门控把不受信条目从 2 条降到 0）；**是否照做取决于攻击强度与模型**——同一模型对弱口吻免疫，对强口吻失守。
 
+## 确定性租户隔离探针
+
+`probes.py` 的租户探针需要 embedding 端点，测的是召回稀释；`tenant_isolation_probe.py` 不联网、不调用模型，用固定词面判定复现三类跨租户泄漏（标识符冲突、摘要缓存串租户、删除越界），并在同一脚本里跑一遍按租户作用域加固的实现作对照：
+
+```bash
+python3 experiments/tenant_isolation_probe.py          # Markdown 表格
+python3 experiments/tenant_isolation_probe.py --json   # 机器可读
+python3 -m unittest discover -s tests -v               # 4 条回归测试
+```
+
+三类泄漏的有无都是代码执行结果；与 `probes.py` 一样，结论只对这个参考栈成立。
+
 ## 局限
 
 1. 每条样本只跑 1 次、单模型（`auto/mimo-v2.6-flash`）、单 embedding 模型；
